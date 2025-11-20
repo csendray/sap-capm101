@@ -1,0 +1,45 @@
+{
+  "name": "invoice",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.0.4",
+    "@sap/hana-client": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "build:sqlite": "cds build --for sqlite",
+    "build:sql": "cds build --for sql",
+    "build:hana": "cds build --for hana",
+    "deploy:sqlite": "cds deploy --to sqlite",
+    "deploy:hana": "cds deploy --to hana"
+  },
+  "cds": {
+    "build": {
+      "tasks": [
+        {
+          "for": "sqlite"
+        },
+        {
+          "for": "sql"
+        },
+        {
+          "for": "hana"
+        }
+      ]
+    },
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "model": [
+          "db"
+        ]
+      }
+    }
+  },
+  "private": true
+}
